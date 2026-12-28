@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080e17">
+  <meta name="description" content="Clover Visuals BETA для Minecraft Java. Настрой небо, эффекты и HUD. Скачай лаунчер для Windows x64 и узнай, как запустить клиент.">
+  <title>Clover Visuals BETA — клиент для Minecraft</title>
+  <link rel="icon" type="image/png" href="assets/clover.png">
+  <link rel="preload" href="assets/clover-cut.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="hud.css">
+  <script src="site.js" defer></script>
+  <script src="sky.js" defer></script>
+  <script src="hud.js" defer></script>
+  <script src="hud-fx.js" defer></script>
+</head>
+<body>
+  <svg aria-hidden="true" class="sprite" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="tg" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M21.8 3.2c.7.3.6 1.4.4 2.4l-3.1 14.1c-.2 1.1-.8 1.6-1.7 1.5-1.3-.1-3.3-1.9-6.1-3.7-1.5-1-.9-1.7 0-2.5.3-.3 5.8-5.4 5.9-5.9.1-.2-.1-.5-.5-.3-.6.2-8.1 5.1-8.5 5.4-.7.4-1.3.6-2.1.4L2.4 13.4c-1.8-.6-1.7-1.3 0-2.1C6.9 9.4 20.6 3 21.8 3.2Z"/></symbol>
+    <symbol id="win" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M1.5 1.5h9.9v9.9H1.5zm11.1 0h9.9v9.9h-9.9zM1.5 12.6h9.9v9.9H1.5zm11.1 0h9.9v9.9h-9.9z"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="world" viewBox="0 0 24 24"><path d="m12 1 10 5.5L12 12 2 6.5Z" fill="currentColor" stroke="none"/><path d="m2 8.3 9.1 5v10l-9.1-5Z" fill="currentColor" opacity=".83" stroke="none"/><path d="m22 8.3-9.1 5v10l9.1-5Z" fill="currentColor" opacity=".59" stroke="none"/></symbol>
+    <symbol id="cloud" viewBox="0 0 24 24"><path d="M7 19h11a4.5 4.5 0 1 0-.5-9 6 6 0 0 0-11.8 1.1A4 4 0 0 0 7 19Z"/></symbol>
+    <symbol id="window" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M10 9v11"/></symbol>
+    <symbol id="move" viewBox="0 0 24 24"><path d="M2 12h20M12 2v20M5 9l-3 3 3 3m14-6 3 3-3 3M9 5l3-3 3 3M9 19l3 3 3-3"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="expand-icon" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+    <symbol id="reset-icon" viewBox="0 0 24 24"><path d="M4 10a8.2 8.2 0 1 1 1.2 7M4 4v6h6"/></symbol>
+  </svg>
+  <a class="skip" href="#features">К возможностям</a>
+  <main>
+    <section class="hero" id="top" data-scene="0" aria-label="Clover Visuals">
+      <div class="world" aria-hidden="true">
+        <picture><source media="(max-width: 660px)" srcset="assets/hero-mobile.jpg"><img fetchpriority="high" src="assets/hero-scene.jpg" alt=""></picture>
+        <div class="sky-wash"></div>
+        <canvas id="lights"></canvas>
+        <div class="meteor"></div>
+        <div class="lantern"></div>
+      </div>
+      <header class="wrap mast">
+        <a href="#top" class="brand"><img src="assets/clover.png" width="38" height="38" alt="">Clover Visuals</a>
+        <nav id="nav" aria-label="Навигация">
+          <a href="#features">Возможности</a>
+          <a href="#install">Установка</a>
+          <a href="#faq">Вопросы</a>
+        </nav>
+        <a class="tg-btn" href="https://t.me/clovervisuals" target="_blank" rel="noopener noreferrer" aria-label="Канал Clover Visuals в Telegram">
+          <svg><use href="#tg"/></svg><span>Telegram</span><svg class="external"><use href="#external"/></svg>
+        </a>
+        <button id="hamburger" aria-controls="nav" aria-expanded="false" aria-label="Меню"><span></span><span></span></button>
+      </header>
+      <div class="wrap introduction">
+        <div class="platform"><svg><use href="#world"/></svg>Minecraft Java <i></i> Fabric <i></i> BETA</div>
+        <h1><span>CLOVER</span> <span>VISUALS</span></h1>
+        <p>Настрой небо, эффекты и&nbsp;интерфейс Minecraft под&nbsp;себя. Всё в&nbsp;одном меню прямо в&nbsp;игре.</p>
+        <div class="actions">
+          <a class="button" href="https://github.com/clovervisuals/clovervisuals.github.io/releases/download/beta/CloverVisuals-Setup-BETA.exe"><svg><use href="#win"/></svg>Скачать для Windows</a>
+          <a class="learn" href="#install">Как установить<svg><use href="#chevron"/></svg></a>
+        </div>
+        <div class="file-info">Лаунчер BETA <i></i> 143 МБ <i></i> x64</div>
+      </div>
+      <div class="wrap scenery">
+        <a class="scroll" href="#features" aria-label="Прокрутить до возможностей"><span></span>Листай вниз</a>
+        <div class="picker" role="group" aria-label="Вид неба">
+          <div class="sky-label">
+            <span id="sky-name" aria-live="polite">Северное сияние</span>
+            <div class="ticks" aria-hidden="true"><b></b><b></b><b></b></div>
+          </div>
+          <button id="prev" class="circle" aria-label="Предыдущее небо"><svg><use href="#arrow"/></svg></button>
+          <button id="next" class="circle" aria-label="Следующее небо"><svg><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section features" id="features">
+      <div class="choices">
+        <h2>Возможности</h2>
+        <div id="modes">
+          <button aria-expanded="true" aria-controls="compare"><svg><use href="#cloud"/></svg>Визуальные изменения<svg><use href="#chevron"/></svg></button>
+          <div class="explanation"><p>Потяни ползунок и&nbsp;сравни одну и&nbsp;ту&nbsp;же сцену с&nbsp;Clover и&nbsp;без него. Посмотри, как меняются небо, освещение и&nbsp;интерфейс.</p></div>
+          <button aria-expanded="false" aria-controls="clickgui"><svg><use href="#window"/></svg>Меню клиента<svg><use href="#chevron"/></svg></button>
+          <div class="explanation"><p>Нажми правый Shift в игре, найди модуль по названию и назначь ему клавишу. Сохрани набор настроек в конфиг.</p></div>
+          <button aria-expanded="false" aria-controls="hud"><svg><use href="#move"/></svg>Свой HUD<svg><use href="#chevron"/></svg></button>
+          <div class="explanation"><p>Тяни виджеты мышью, ПКМ вернёт их на&nbsp;место. WASD — ходьба, двойное W — бег, пробел — прыжок. Меняй слоты цифрами 1–9 или колесом над хотбаром. Нажми на&nbsp;островок, чтобы открыть плеер.</p></div>
+        </div>
+      </div>
+      <div class="showcase">
+        <div id="compare" class="demo">
+          <img loading="lazy" src="assets/clover-after.png" width="2560" height="1080" alt="Ледяная арена с Clover, звёздным небом и виджетами HUD">
+          <img loading="lazy" src="assets/clover-before.png" width="2560" height="1080" alt="Та же арена без Clover">
+          <span class="before-label" aria-hidden="true">Без Clover</span>
+          <span class="after-label" aria-hidden="true">С Clover</span>
+          <span class="seam" aria-hidden="true"><b><svg viewBox="0 0 24 16"><path d="m7 4-4 4 4 4m10-8 4 4-4 4"/></svg></b></span>
+          <input type="range" min="0" max="100" step="any" value="40" aria-label="Сравнить Minecraft без Clover и с Clover">
+          <button id="compare-expand" class="circle" aria-label="Увеличить сравнение"><svg><use href="#expand-icon"/></svg></button>
+        </div>
+        <div id="clickgui" class="demo" hidden>
+          <img loading="lazy" src="assets/menu.png" alt="Click GUI с вкладками модулей, поиском и настройками">
+          <button id="expand" class="circle" aria-label="Увеличить скриншот"><svg><use href="#expand-icon"/></svg></button>
+        </div>
+        <div id="hud" class="demo" tabindex="-1" aria-label="Демо HUD Clover" hidden>
+          <img loading="lazy" src="assets/hud-world.png" width="2560" height="1080" alt="Демонстрация HUD Clover на игровой площадке BoxPvP" draggable="false">
+          <button class="island" aria-label="Демо плеера на островке" aria-expanded="false">
+            <canvas width="1270" height="172" data-panel="island"></canvas>
+            <canvas width="1400" height="444" data-panel="player"></canvas>
+          </button>
+          <canvas class="hud-binds" data-panel="binds" width="642" height="404" data-move role="group" tabindex="0" aria-label="Бинды"></canvas>
+          <canvas class="hud-potions" data-panel="potions" width="688" height="444" data-move role="group" tabindex="0" aria-label="Эффекты"></canvas>
+          <canvas class="hud-cooldowns" data-panel="cooldowns" width="744" height="444" data-move role="group" tabindex="0" aria-label="Перезарядка"></canvas>
+          <canvas class="hud-armor" data-panel="armor" width="442" height="672" data-move role="group" tabindex="0" aria-label="Прочность брони"></canvas>
+          <canvas class="hud-quick" data-panel="quick" width="432" height="326" data-move role="group" tabindex="0" aria-label="Быстрые слоты"></canvas>
+          <canvas class="hud-modules" data-panel="modules" width="442" height="412" data-move role="group" tabindex="0" aria-label="Активные модули"></canvas>
+          <canvas class="hud-target" data-panel="target" width="680" height="238" data-move role="group" tabindex="0" aria-label="Цель"></canvas>
+          <canvas class="hud-keys" data-panel="keys" width="494" height="572" data-move role="group" tabindex="0" aria-label="Нажатия клавиш"></canvas>
+          <canvas class="hud-toast" data-panel="notice" width="680" height="208" aria-hidden="true" hidden></canvas>
+          <div class="hud-hotbar" role="group" aria-label="Панель быстрого доступа">
+            <canvas width="768" height="160" aria-hidden="true"></canvas>
+          </div>
+          <button id="hud-expand" class="circle" aria-label="Увеличить HUD" title="Увеличить HUD"><svg><use href="#expand-icon"/></svg></button>
+          <button id="hud-reset" class="circle" aria-label="Сбросить расположение виджетов" title="Вернуть виджеты на место"><svg><use href="#reset-icon"/></svg></button>
+          <canvas id="demo-fx" aria-hidden="true"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section split" id="install">
+      <div><h2>Установка</h2><p>Clover Visuals BETA · Windows x64</p>
+        <a class="button" href="https://github.com/clovervisuals/clovervisuals.github.io/releases/download/beta/CloverVisuals-Setup-BETA.exe"><svg><use href="#win"/></svg>Скачать лаунчер</a>
+      </div>
+      <ol class="steps">
+        <li><h3>Запусти установщик</h3><p>Открой скачанный файл .exe и следуй подсказкам. Для первой установки нужен интернет.</p></li>
+        <li><h3>Выбери профиль</h3><p>Открой Clover Visuals, нажми на имя в правом верхнем углу и укажи свой ник.</p></li>
+        <li><h3>Войди в игру</h3><p>Нажми «Запустить». В мире открой меню клиента клавишей <kbd>Правый Shift</kbd>.</p></li>
+      </ol>
+    </section>
+
+    <section class="wrap section split" id="faq">
+      <div><h2>Частые вопросы</h2>
+        <a href="https://t.me/clovervisuals" class="news" target="_blank" rel="noopener noreferrer"><svg><use href="#tg"/></svg>Новости в Telegram<svg class="external"><use href="#external"/></svg></a>
+      </div>
+      <div class="faq">
+        <details><summary>Нужно отдельно ставить Java и Fabric?<svg><use href="#plus"/></svg></summary>
+          <p>Java 21, Fabric и мод Clover Visuals уже входят в комплект. Недостающие файлы игры загрузятся при установке.</p></details>
+        <details><summary>Можно играть на серверах?<svg><use href="#plus"/></svg></summary>
+          <p>Лаунчер использует локальные профили. Серверы, на которых нужна авторизация Microsoft, с таким профилем недоступны. Перед игрой проверь правила сервера.</p></details>
+        <details><summary>Как открыть настройки модулей?<svg><use href="#plus"/></svg></summary>
+          <p>В игре нажми правый Shift. Введи название модуля в поиске и нажми стрелку рядом с переключателем, чтобы увидеть его настройки.</p></details>
+        <details><summary>Что делать, если игра не запускается?<svg><use href="#plus"/></svg></summary>
+          <p>Открой раздел «Версии» в лаунчере и проверь файлы игры. Если каких-то компонентов не хватает, запусти восстановление. Подробности ошибки есть в журнале игры.</p></details>
+      </div>
+    </section>
+    <dialog id="stage-zoom" aria-label="Увеличенная демонстрация">
+      <button class="circle" aria-label="Закрыть сравнение"><svg><use href="#plus"/></svg></button>
+    </dialog>
+    <dialog id="zoom" aria-label="Меню Clover Visuals">
+      <button class="circle" aria-label="Закрыть"><svg><use href="#plus"/></svg></button>
+      <img loading="lazy" src="assets/menu.png" alt="Главное меню модулей Clover Visuals">
+    </dialog>
+  </main>
+  <footer class="wrap">
+    <a href="#top" class="brand"><img loading="lazy" src="assets/clover.png" width="30" height="30" alt="">Clover Visuals</a>
+    <small>Независимый проект. Не связан с Mojang или Microsoft.</small>
+    <a href="https://t.me/clovervisuals" target="_blank" rel="noopener noreferrer"><svg><use href="#tg"/></svg>@clovervisuals</a>
+    <a href="#top" class="circle" aria-label="В начало"><svg><use href="#arrow"/></svg></a>
+  </footer>
+</body>
+</html>
